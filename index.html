@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cozy Corner Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/beans.webp">
+<script type="importmap">{"imports":{"three":"./js/vendor/three/three.module.min.js","three/addons/":"./js/vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/style.css"></head><body><canvas id="gl" aria-hidden="true"></canvas>
+<div class="tb"><span class="tbl">Cozy Corner Café · 12 Maple Street, Bandra West, Mumbai ·&nbsp;</span>Open daily 8 AM – 10 PM</div>
+<header class="nav" id="nav">
+ <a class="logo" href="#top">Cozy <i>Corner</i></a>
+ <div class="nr"><a class="l" href="#mhero">Menu</a><a class="l" href="#mshop">Order</a><a class="l" href="#visit">Visit</a><button class="bag" id="bag" aria-label="Your order" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="bagN">0</b></button><a class="pill" href="#visit">Book a table</a></div>
+</header>
+<div class="order" id="order" role="dialog" aria-label="Your order"><h4>Your order</h4><ul id="olist"></ul><div class="tot"><span>Total</span><span id="otot">₹0</span></div><p>Show this list at the counter, or call +91 98765 43210 to order ahead.</p></div>
+
+<main id="top">
+<section class="story" id="story" aria-label="From bean to cup">
+ <div class="stage" id="stage">
+  <div class="sc" id="sc" aria-hidden="true">
+   <div class="shd" id="s_beans"></div>
+   <img class="o" id="o_b1" src="img/bean.webp" alt="">
+   <img class="o" id="o_b2" src="img/bean.webp" alt="">
+   <img class="o" id="o_b3" src="img/bean.webp" alt="">
+   <img class="o" id="o_beans" src="img/beans.webp" alt="">
+   <div class="shd" id="s_cup"></div>
+   <img class="o" id="o_esp" src="img/cup.webp" alt="">
+   <div class="shd" id="s_lat"></div>
+   <img class="o" id="o_lat" src="img/latte.webp" alt="">
+   <canvas id="lq"></canvas>
+   <img class="o" id="o_truffle" src="img/truffle.webp" alt="">
+   <img class="o" id="o_lemon" src="img/lemon.webp" alt="">
+   <img class="o" id="o_flan" src="img/flan.webp" alt="">
+   <img class="o" id="o_matcha" src="img/matcha.webp" alt="">
+   <img class="o" id="o_short" src="img/short.webp" alt="">
+   <img class="o" id="o_tira" src="img/tira.webp" alt="">
+   <img class="o" id="o_k1" src="img/bean.webp" alt="">
+   <img class="o" id="o_k2" src="img/bean.webp" alt="">
+   <canvas id="cv"></canvas>
+  </div>
+  <div class="heads" id="heads"></div>
+  <div class="caps" id="caps"></div>
+  <div class="hint" id="hint"><i></i>Scroll</div>
+  <div class="bar"><b id="bar"></b></div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="mhero" aria-label="Our menu">
+ <div class="reveal"></div><div class="rings"></div>
+ <div class="bits" aria-hidden="true"><img src="img/bean.webp" alt=""><img src="img/bean.webp" alt=""><img src="img/bean.webp" alt=""><img src="img/bean.webp" alt=""><img src="img/bean.webp" alt=""></div>
+ <div class="arc" id="arc" aria-hidden="true"></div>
+ <div class="mh-eye mono">The menu<b>Coffee &amp; desserts</b></div>
+ <button id="mnext" aria-label="Next item"><svg viewBox="0 0 18 18" fill="none" stroke="#1c1411" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
+ <h2 id="mtitle" aria-live="polite"></h2>
+ <div id="mprice" class="mono"></div>
+ <div id="mcount" aria-hidden="true"><span>01</span></div>
+ <button id="mauto" class="mono" aria-pressed="true"><i><svg viewBox="0 0 10 10" fill="#fff"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg></i>Autoplay</button>
+</section>
+<section id="minside" aria-label="How we make it">
+ <div class="pin"><div class="in-dark"></div><div class="storm" aria-hidden="true"></div><div class="in-frame" id="inBack"><div class="in-num" aria-hidden="true"><span class="sx">01</span></div><div id="inBar"></div></div></div>
+</section>
+<div id="inFront" aria-hidden="true"><div class="in-frame" id="inFrameF"><h2 class="in-head"><span class="sx"></span></h2>
+ <div class="in-icons"><button data-i="0" aria-label="Step 1"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(30 12 12)"/><path d="M8.5 5.5c3 3 .5 9 4 13"/></svg></button><button data-i="1" aria-label="Step 2"><svg viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></svg></button><button data-i="2" aria-label="Step 3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button><button data-i="3" aria-label="Step 4"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+ <p class="in-cap mono"><span class="sx"></span></p></div></div>
+<section id="mshop" aria-label="Menu and prices">
+ <h2 class="sh-h"><span class="ln"><span>Pick your</span></span><span class="ln"><span>favourite</span></span></h2>
+ <p class="sh-cap">Ten favourites, made fresh at the counter. Tap + to add one to your order.</p>
+ <div class="sh-sub mono" id="menu"><span>Coffee &amp; drinks · Desserts</span><span>Prices in ₹</span></div>
+ <div class="cards" id="cards"></div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="vg">
+  <div>
+   <h2 data-r>Find your <em>corner.</em></h2>
+   <div class="vl" data-r style="margin-top:36px">
+    <div><small>Address</small><p>Cozy Corner Café<br>12 Maple Street, Bandra West, Mumbai</p></div>
+    <div><small>Hours</small><p>Open daily, 8 AM – 10 PM</p></div>
+    <div><small>Book a table</small><p><a href="tel:+919876543210">+91 98765 43210</a></p></div>
+    <div><small>Email</small><p><a href="mailto:hello@cozycornercafe.com">hello@cozycornercafe.com</a></p></div>
+   </div>
+  </div>
+  <div class="vart" data-r><div class="ph" id="vph"><img src="img/corner.webp" alt="A sunny window table with iced coffees" loading="lazy" decoding="async"></div><div class="vbadge"><b>Your corner is waiting.</b><span>Walk in, or book ahead.</span></div></div>
+ </div>
+</section>
+</main>
+<footer class="ft"><b>Cozy Corner</b><span>Sip. Chill. Repeat. · © 2026 Cozy Corner Café</span><span class="credit">Photography from Unsplash</span></footer>
+
+<script src="js/story.js"></script>
+
+<script type="module" src="js/menu.js"></script></body></html>
